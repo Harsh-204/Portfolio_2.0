@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An immersive fantasy RPG-style portfolio. Explore the world map to discover skills, projects, experience, and more.">
+  <meta name="theme-color" content="#2a1a0a">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Portfolio — Welcome, Traveler">
+  <meta property="og:description" content="Explore an interactive fantasy world map portfolio.">
+  <meta property="og:type" content="website">
+
+  <title>Portfolio — Welcome, Traveler</title>
+
+  <!-- Preload critical assets -->
+  <link rel="preload" href="portfolio_map.png" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- External High-Performance Animation Libraries -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+
+  <!-- Favicon (parchment-themed) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+</head>
+<body>
+
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loading-screen" role="status" aria-live="polite">
+    <h1 class="loading-title">Welcome, Traveler</h1>
+    <div class="loading-bar-container">
+      <div class="loading-bar" aria-hidden="true"></div>
+    </div>
+    <p class="loading-text">Unfurling the ancient map...</p>
+  </div>
+
+  <!-- ============ TRANSITION FLASH ============ -->
+  <div id="transition-flash" aria-hidden="true"></div>
+
+  <!-- ============ MAP HOMEPAGE ============ -->
+  <main id="map-container" aria-label="Fantasy world map — click a location to explore">
+
+    <!-- Particle Canvas (viewport-sized, behind everything) -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Map Viewport (receives zoom transform) -->
+    <div id="map-viewport">
+      <!-- Map Wrapper: sized by JS to match rendered image bounds -->
+      <div id="map-wrapper">
+        <img
+          id="map-image"
+          src="portfolio_map.png"
+          alt="Fantasy portfolio world map with six explorable locations: About Me, Skills, Projects, Experience, Certificates, and Contact"
+          fetchpriority="high"
+        >
+        <!-- Hotspot Layer sits inside wrapper so % positions match image -->
+        <div id="hotspot-layer" role="navigation" aria-label="Map locations"></div>
+      </div>
+    </div>
+
+    <!-- Darken overlay — replaces expensive filter:blur on map-viewport -->
+    <div id="map-darken" aria-hidden="true"></div>
+
+    <!-- Map Legend -->
+    <div id="map-legend" aria-hidden="true">
+      <p>Click a location to explore</p>
+    </div>
+
+    <!-- Compass Hint -->
+    <div id="compass-hint" aria-hidden="true">☆ Explore ☆</div>
+
+  </main>
+
+  <!-- ============ PAGE OVERLAY ============ -->
+  <div id="page-overlay" role="dialog" aria-modal="true" aria-label="Section page">
+    <div id="page-backdrop"></div>
+    <article id="page-content">
+      <div id="page-scroll-content">
+        <!-- Dynamically rendered by Pages.renderPage() -->
+      </div>
+    </article>
+  </div>
+
+  <!-- ============ BACK TO MAP BUTTON ============ -->
+  <button id="back-to-map" aria-label="Return to world map">
+    <span class="back-icon" aria-hidden="true">🧭</span>
+    <span>Return to Map</span>
+  </button>
+
+  <!-- ============ SCRIPTS ============ -->
+  <!-- External Libraries -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+  <!-- Local Scripts -->
+  <script src="js/animations.js"></script>
+  <script src="js/transitions.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/mobile-nav.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
