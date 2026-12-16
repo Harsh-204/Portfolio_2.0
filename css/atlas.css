@@ -789,7 +789,7 @@ section h2 {
   content: "✓ ";
   font-weight: bold;
 }
-#standard {
+#draft {
   background: transparent;
   margin-top: 10px;
   border: 1px solid currentColor;

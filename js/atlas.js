@@ -90,14 +90,14 @@ const form = document.querySelector("form");
 const message = form.elements.message;
 message.addEventListener("input", () => message.setCustomValidity(""));
 const send = form.querySelector(".action");
-const standard = document.querySelector("#standard");
+const draft = document.querySelector("#draft");
 const result = document.querySelector("#result");
 const endpoint = new URL(form.action);
 endpoint.pathname = "/ajax" + endpoint.pathname;
 function feedback(state, text) {
   result.dataset.state = state;
   result.textContent = text;
-  standard.hidden = state !== "error";
+  draft.hidden = state !== "error";
 }
 form.addEventListener("input", () => {
   if (!send.disabled) feedback("", "");
@@ -111,10 +111,11 @@ form.addEventListener("submit", async (event) => {
     }
     return;
   }
-  // Preserve the hosted flow for browsers that cannot reach the AJAX endpoint.
-  if (event.submitter === standard || !window.fetch || !window.AbortController)
-    return;
   event.preventDefault();
+  if (!window.fetch || !window.AbortController) {
+    feedback("error", "Please send this message with your email app.");
+    return;
+  }
   const data = new FormData(form);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 45000);
@@ -128,11 +129,18 @@ form.addEventListener("submit", async (event) => {
       body: data,
       signal: controller.signal,
     });
-    const receipt = await response.json();
+    if (response.status >= 500) {
+      feedback(
+        "error",
+        "The mail service returned an error. Check before resending to avoid duplicates.",
+      );
+      return;
+    }
     if (response.status === 429) {
       feedback("error", "Too many requests. Please wait before trying again.");
       return;
     }
+    const receipt = await response.json();
     if (
       !response.ok ||
       ![true, "true"].includes(receipt.success) ||
@@ -140,7 +148,7 @@ form.addEventListener("submit", async (event) => {
     ) {
       feedback(
         "error",
-        "FormSubmit didn’t accept this message. Try the standard form or email Harsh directly.",
+        "FormSubmit didn’t accept this message. You can send it with your email app.",
       );
       return;
     }
@@ -158,11 +166,26 @@ form.addEventListener("submit", async (event) => {
     // Never automatically resend when a response is lost.
     feedback(
       "error",
-      "No response from FormSubmit. Check before resending to avoid duplicates.",
+      "No confirmation received. Check before resending to avoid duplicates.",
     );
   } finally {
     clearTimeout(timeout);
     send.disabled = false;
     send.textContent = "Send message";
   }
+});
+
+draft.addEventListener("click", () => {
+  const fields = new FormData(form);
+  const body = [
+    fields.get("message"),
+    "",
+    fields.get("name"),
+    fields.get("email"),
+  ].join("\r\n");
+  location.href =
+    "mailto:" +
+    address.trim() +
+    "?subject=Portfolio%20enquiry&body=" +
+    encodeURIComponent(body);
 });
