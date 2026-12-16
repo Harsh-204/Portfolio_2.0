@@ -3,7 +3,7 @@
 }
 :root {
   --ink: #0a1926;
-  --gold: #ffd469;
+  --gold: #f1c77d;
   --line: #ffffff26;
   --soft: #b6cbda;
   --rail: clamp(310px, 27vw, 420px);
@@ -12,7 +12,7 @@
 body {
   margin: 0;
   background: var(--ink);
-  color: #f6f9fa;
+  color: #fff5e0;
   font:
     16px/1.6 system-ui,
     sans-serif;
@@ -58,12 +58,12 @@ aside {
   display: flex;
   flex-direction: column;
   justify-content: safe center;
-  gap: clamp(20px, 4vh, 54px);
+  gap: clamp(14px, 3vh, 40px);
   height: 100dvh;
   overflow: auto;
   padding: clamp(22px, 2.6vw, 46px);
   border-right: 1px solid var(--line);
-  background: linear-gradient(160deg, #122c3f, transparent 60%);
+  background: linear-gradient(160deg, #17374a, transparent 60%);
 }
 aside > * {
   flex: none;
@@ -161,7 +161,7 @@ footer a,
 .action,
 .actions a {
   padding: 8px 12px;
-  border: 1px solid #678296;
+  border: 1px solid #af9566;
   border-radius: 6px;
   font-weight: 650;
   font-size: 14px;
@@ -240,7 +240,9 @@ footer {
   padding: 5px 11px 5px 5px;
   border: 1px solid #f5d989;
   border-radius: 5px;
-  background: #071927f5;
+  background: linear-gradient(#4d321f, #26160e);
+  color: #fff2d4;
+  font-family: Georgia, serif;
   font-size: clamp(14px, 1.22vw, 20px);
   font-weight: 700;
   box-shadow: 0 3px 10px #0009;
@@ -249,9 +251,13 @@ footer {
     background 0.18s;
 }
 .chart b {
-  padding: 3px 5px;
-  border-radius: 2px;
-  background: var(--gold);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px double #715023;
+  background: linear-gradient(#ffe6a3, #daaa5e);
   color: var(--ink);
 }
 .chart a:is(:hover, :focus-visible, .lit) span {
@@ -499,14 +505,17 @@ textarea {
 }
 @media (max-width: 540px) {
   .chart a span {
-    font-size: clamp(11px, 3.2vw, 15px);
+    font-size: clamp(13px, 3.6vw, 16px);
     gap: 4px;
     padding: 4px 6px 4px 4px;
   }
   .chart b {
-    font-size: 10px;
-    letter-spacing: 0;
-    padding: 2px;
+    width: 21px;
+    height: 21px;
+  }
+  .chart svg {
+    width: 13px;
+    height: 13px;
   }
   .axis {
     font-size: 10px;
@@ -526,12 +535,11 @@ textarea {
   }
 }
 @media (max-width: 385px) {
-  .chart b,
   .bar .action span {
     display: none;
   }
   .chart a span {
-    padding: 5px;
+    padding: 3px 5px 3px 3px;
   }
   .bar {
     gap: 6px;
@@ -569,5 +577,167 @@ textarea {
   .bar .action {
     padding: 4px;
     font-size: 11px;
+  }
+}
+
+/* The island and journal share brass details. Quick view keeps its plain layout. */
+.welcome,
+.motto,
+.brand,
+.region,
+section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.welcome,
+.region {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+.brand {
+  font-size: clamp(32px, 2.8vw, 44px);
+  letter-spacing: -0.025em;
+}
+.brand img {
+  transition: transform 0.5s ease;
+}
+.brand:is(:hover, :focus-visible) img {
+  transform: rotate(45deg);
+}
+.motto {
+  font-style: italic;
+  color: #f6dca6;
+  font-size: 15px;
+  margin-top: 12px;
+}
+.overline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.overline:after {
+  content: "";
+  height: 1px;
+  background: linear-gradient(to right, #b48d53, transparent);
+  flex: 1;
+}
+.chart a span {
+  border-radius: 30px 5px 5px 30px;
+  outline: 1px solid #8d663c;
+  outline-offset: -4px;
+}
+.chart a:is(:hover, :focus-visible, .lit) span {
+  box-shadow:
+    0 0 0 2px #47321d,
+    0 0 22px 5px #ffce6d99;
+}
+.chart a b {
+  position: relative;
+  z-index: 1;
+}
+#map {
+  border-block: 2px solid #ab844c;
+}
+#quick:not([hidden]) ~ section .region {
+  display: none;
+}
+#quick[hidden] ~ section {
+  --soft: #5a4632;
+  --gold: #714416;
+  --line: #98733c80;
+  color: #302012;
+  background: radial-gradient(
+    ellipse at 44% 25%,
+    #fff7e3,
+    #f2e2bb 78%,
+    #dbc397
+  );
+  border: 2px solid #c59c56;
+  outline: 1px solid #9a75487a;
+  outline-offset: -9px;
+  border-radius: 8px;
+  padding: clamp(25px, 3vw, 50px);
+  margin-bottom: 24px;
+  box-shadow: 0 12px 35px #0003;
+}
+.region {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+.region:before {
+  content: "✦";
+  font-size: 16px;
+}
+.region:after {
+  content: "";
+  height: 1px;
+  background: linear-gradient(90deg, #926636, transparent);
+  flex: 1;
+}
+#quick[hidden] ~ section :is(article, form) {
+  background: #fff8e64d;
+}
+#quick[hidden] ~ section p {
+  color: #392b1d;
+}
+#quick[hidden] ~ section .sub {
+  color: var(--soft);
+}
+#quick[hidden] ~ section .action {
+  background: #37261a;
+  color: #fff1cd;
+}
+#quick[hidden] ~ section :is(a, button):hover {
+  color: #111;
+  text-decoration: underline;
+}
+#quick[hidden] ~ section .action:hover {
+  color: white;
+  background: #0a1926;
+}
+#quick[hidden] ~ section :is(input, textarea) {
+  background: #fff9e9;
+  color: #291b0f;
+  border-color: #846437;
+}
+@media (max-width: 850px) {
+  .motto {
+    display: none;
+  }
+  .welcome {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .brand img {
+    width: 38px;
+    height: 38px;
+  }
+  .brand {
+    font-size: 30px;
+  }
+}
+@media (max-width: 540px) {
+  #reader {
+    padding-inline: 3vw;
+  }
+  .region {
+    font-size: 15px;
+    letter-spacing: 0.035em;
+    gap: 6px;
+  }
+  .chart a span {
+    outline: none;
+  }
+  article,
+  form,
+  .credential {
+    padding: 14px;
+  }
+  #quick[hidden] ~ section {
+    padding: 24px 19px;
   }
 }
