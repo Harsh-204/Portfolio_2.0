@@ -90,23 +90,53 @@ const form = document.querySelector("form");
 form.hidden = false;
 const message = form.elements.message;
 message.addEventListener("input", () => message.setCustomValidity(""));
-form.addEventListener("submit", (event) => {
+const result = document.querySelector("#result");
+const submit = form.querySelector("button");
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (submit.disabled) return;
   if (!message.value.trim()) {
     message.setCustomValidity("Please enter a message.");
     message.reportValidity();
     return;
   }
-  const data = new FormData(form);
-  const body = [
-    message.value.trim(),
-    "",
-    data.get("sender"),
-    data.get("reply"),
-  ].join("\r\n");
-  location.href =
-    "mailto:" +
-    address +
-    "?subject=Portfolio%20enquiry&body=" +
-    encodeURIComponent(body);
+  const data = Object.fromEntries(new FormData(form));
+  submit.disabled = true;
+  result.textContent = "Sending…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      signal: controller.signal,
+    });
+    const outcome = await response.json();
+    if (response.ok && outcome.accepted === true) {
+      result.textContent = "Thanks! Your message was accepted for delivery.";
+      // Keep edits made while the request was pending.
+      if (
+        Object.entries(data).every(
+          ([key, value]) => form.elements[key].value === value,
+        )
+      )
+        form.reset();
+    } else if (outcome.activationRequired) {
+      result.textContent = "FormSubmit requires inbox activation. Please email Harsh directly until it’s confirmed."; 
+    } else if (response.status === 429) {
+      result.textContent = "Please wait a minute before sending again.";
+    } else if (response.status === 400) {
+      result.textContent = "Check your name, email address and message.";
+    } else {
+      result.textContent =
+        "Mail is unavailable. Please use the email address above.";
+    }
+  } catch {
+    result.textContent =
+      "We couldn’t confirm delivery. Your message is still here. You can also email Harsh directly.";
+  } finally {
+    clearTimeout(timeout);
+    submit.disabled = false;
+  }
 });

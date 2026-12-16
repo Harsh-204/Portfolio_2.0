@@ -114,59 +114,18 @@
             ><span>5</span><span>6</span><span>7</span><span>8</span>
           </div>
           <nav aria-label="Island destinations">
-            <a href="#about" style="left: 24%; top: 24%"
-              ><span
-                ><b
-                  ><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"
-                    /></svg></b
-                >About Me</span
-              ></a
-            >
-            <a href="#skills" style="left: 71%; top: 21%"
-              ><span
-                ><b
-                  ><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 3l-4 18" /></svg></b
-                >Skills</span
-              ></a
-            >
-            <a href="#projects" style="left: 50%; top: 45%"
-              ><span
-                ><b
-                  ><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 6h7l2 2h9v12H3zM3 11h18" /></svg></b
-                >Projects</span
-              ></a
-            >
-            <a href="#experience" style="left: 18%; top: 64%"
-              ><span
-                ><b
-                  ><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M3 7h18v13H3zM8 7V4h8v3M3 12q9 4 18 0M12 12v4"
-                    /></svg></b
-                >Experience</span
-              ></a
-            >
-            <a href="#certificates" style="left: 80%; top: 58%"
-              ><span
-                ><b
-                  ><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 15l-1 7 5-3 5 3-1-7"
-                    /></svg></b
-                >Certificates</span
-              ></a
-            >
-            <a href="#contact" style="left: 51%; top: 81%"
-              ><span
-                ><b
-                  ><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M2 5h20v14H2zM2 6l10 8L22 6" /></svg></b
-                >Contact</span
-              ></a
+            <a href="#about" style="left: 24%; top: 31%; --reach: 17%"
+              ><span>About Me</span></a
+            ><a href="#skills" style="left: 71%; top: 28%; --reach: 17%"
+              ><span>Skills</span></a
+            ><a href="#projects" style="left: 50%; top: 54%; --reach: 21%"
+              ><span>Projects</span></a
+            ><a href="#experience" style="left: 18%; top: 73%; --reach: 20%"
+              ><span>Experience</span></a
+            ><a href="#certificates" style="left: 80%; top: 65%; --reach: 16%"
+              ><span>Certificates</span></a
+            ><a href="#contact" style="left: 51%; top: 87%; --reach: 14%"
+              ><span>Contact</span></a
             >
           </nav>
         </div>
@@ -453,12 +412,18 @@
             <a href="https://www.linkedin.com/in/harshhhsahu/">LinkedIn ↗︎</a>
             <a href="https://github.com/Harsh-204">GitHub ↗︎</a>
           </p>
-          <form hidden>
-            <h3>Write an email</h3>
+          <form hidden method="post" action="/api/contact">
+            <h3>Send a message</h3>
             <p id="note">
-              This opens a draft in your email app. Review it there and press
-              Send. If no app opens, copy the address above.
+              Your message goes to Harsh via FormSubmit, which retains
+              submissions for 30 days.
             </p>
+            <label hidden
+              >Leave blank<input
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+            /></label>
             <label
               >Your name<input
                 name="sender"
@@ -483,9 +448,8 @@
                 required
               ></textarea>
             </label>
-            <button class="action" aria-describedby="note">
-              Open email draft ↗︎
-            </button>
+            <button class="action" aria-describedby="note">Send message</button>
+            <p id="result" role="status" aria-live="polite"></p>
           </form>
         </section>
         <a class="bottom" href="#map">↑ Return to map</a>
