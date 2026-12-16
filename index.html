@@ -412,21 +412,29 @@
             <a href="https://www.linkedin.com/in/harshhhsahu/">LinkedIn ↗︎</a>
             <a href="https://github.com/Harsh-204">GitHub ↗︎</a>
           </p>
-          <form hidden method="post" action="/api/contact">
+          <form
+            method="post"
+            action="https://formsubmit.co/harsh.24ml@gmail.com"
+            target="_blank"
+            rel="noopener"
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value="New portfolio message · harshsahu.me"
+            />
             <h3>Send a message</h3>
             <p id="note">
               Your message goes to Harsh via FormSubmit, which retains
-              submissions for 30 days.
+              submissions for 30 days. Check the new tab for verification or
+              confirmation.
             </p>
             <label hidden
-              >Leave blank<input
-                name="website"
-                tabindex="-1"
-                autocomplete="off"
+              >Leave blank<input name="_honey" tabindex="-1" autocomplete="off"
             /></label>
             <label
               >Your name<input
-                name="sender"
+                name="name"
                 autocomplete="name"
                 required
                 maxlength="80"
@@ -434,7 +442,7 @@
             /></label>
             <label
               >Your email<input
-                name="reply"
+                name="email"
                 type="email"
                 autocomplete="email"
                 required
