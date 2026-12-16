@@ -211,10 +211,7 @@ form.addEventListener("submit", async (event) => {
     );
   } catch {
     // Never automatically resend when a response is lost.
-    feedback(
-      "error",
-      "No confirmation received. Check before resending to avoid duplicates.",
-    );
+    feedback("error", "");
   } finally {
     clearTimeout(timeout);
     send.disabled = false;
