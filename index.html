@@ -19,8 +19,8 @@
     <meta property="og:url" content="https://www.harshsahu.me/" />
     <meta property="og:image" content="https://www.harshsahu.me/island.webp" />
     <link rel="icon" href="compass.svg" />
-    <link rel="stylesheet" href="css/atlas.css" />
-    <script defer src="js/atlas.js"></script>
+    <link rel="stylesheet" href="css/atlas.css?v=compass2" />
+    <script defer src="js/atlas.js?v=compass2"></script>
   </head>
   <body>
     <a href="#quick" class="skip">Skip map and read portfolio</a>
@@ -132,7 +132,8 @@
       </div>
       <div id="reader">
         <div class="bar">
-          <a href="#map">← Return to map</a><a href="#quick">Quick view</a
+          <a class="return" href="#map">Return to map</a
+          ><a href="#quick">Quick view</a
           ><a href="Harsh_Resume.pdf" download class="action"
             >Download résumé <span aria-hidden="true">↓</span></a
           >
@@ -415,8 +416,6 @@
           <form
             method="post"
             action="https://formsubmit.co/harsh.24ml@gmail.com"
-            target="_blank"
-            rel="noopener"
           >
             <input
               type="hidden"
@@ -426,8 +425,7 @@
             <h3>Send a message</h3>
             <p id="note">
               Your message goes to Harsh via FormSubmit, which retains
-              submissions for 30 days. Check the new tab for verification or
-              confirmation.
+              submissions for 30 days.
             </p>
             <label hidden
               >Leave blank<input name="_honey" tabindex="-1" autocomplete="off"
@@ -441,7 +439,7 @@
                 pattern=".*\S.*"
             /></label>
             <label
-              >Your email<input
+              >Your email for replies<input
                 name="email"
                 type="email"
                 autocomplete="email"
@@ -457,10 +455,9 @@
               ></textarea>
             </label>
             <button class="action" aria-describedby="note">Send message</button>
-            <p id="result" role="status" aria-live="polite"></p>
           </form>
         </section>
-        <a class="bottom" href="#map">↑ Return to map</a>
+        <a class="bottom return" href="#map">Return to map</a>
       </div>
     </main>
   </body>

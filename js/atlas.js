@@ -89,21 +89,10 @@ copy.addEventListener("click", async () => {
 const form = document.querySelector("form");
 const message = form.elements.message;
 message.addEventListener("input", () => message.setCustomValidity(""));
-const result = document.querySelector("#result");
-const submit = form.querySelector("button");
 form.addEventListener("submit", (event) => {
-  if (submit.disabled || !message.value.trim()) {
+  if (!message.value.trim()) {
     event.preventDefault();
-    if (!message.value.trim()) {
-      message.setCustomValidity("Please enter a message.");
-      message.reportValidity();
-    }
-    return;
+    message.setCustomValidity("Please enter a message.");
+    message.reportValidity();
   }
-  result.textContent =
-    "Check the FormSubmit tab for confirmation. If it didn’t open, allow pop-ups or use the email address above.";
-  submit.disabled = true;
-  setTimeout(() => {
-    submit.disabled = false;
-  }, 5000);
 });
