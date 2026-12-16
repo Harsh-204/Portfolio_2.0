@@ -92,8 +92,39 @@ message.addEventListener("input", () => message.setCustomValidity(""));
 const send = form.querySelector(".action");
 const draft = document.querySelector("#draft");
 const result = document.querySelector("#result");
-const endpoint = new URL(form.action);
-endpoint.pathname = "/ajax" + endpoint.pathname;
+const note = document.querySelector("#note");
+let provider = null;
+let attempt = null;
+form.hidden = false;
+
+// Select the provider before submission. Never fail over after sending data.
+async function configureMail() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3500);
+  try {
+    const info = await fetch(form.action, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    if (!info.ok) return;
+    const settings = await info.json();
+    if (settings.provider === "resend") {
+      provider = "resend";
+      note.textContent =
+        "Your name, reply address and message go to Harsh via Resend.";
+    } else if (settings.provider === "formsubmit") {
+      provider = "formsubmit";
+      note.textContent =
+        "Your message goes to Harsh via FormSubmit, which retains submissions for 30 days.";
+    }
+  } catch {
+    // If configuration is unavailable, use only the same-origin endpoint.
+  } finally {
+    clearTimeout(timer);
+  }
+}
+const readiness = configureMail();
+
 function feedback(state, text) {
   result.dataset.state = state;
   result.textContent = text;
@@ -117,41 +148,57 @@ form.addEventListener("submit", async (event) => {
     return;
   }
   const data = new FormData(form);
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 45000);
+  const fields = Object.fromEntries(data);
+  const fingerprint = JSON.stringify(fields);
   send.disabled = true;
   send.textContent = "Sending…";
   feedback("pending", "Sending your message…");
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 7500);
   try {
+    await readiness;
+    const legacy = provider === "formsubmit";
+    if (!attempt || attempt.fingerprint !== fingerprint) {
+      attempt = { fingerprint, requestId: crypto.randomUUID() };
+    }
+    const endpoint = legacy
+      ? "https://formsubmit.co/ajax/" + address.trim()
+      : form.action;
+    if (legacy) data.set("_subject", "New portfolio message · harshsahu.me");
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: { Accept: "application/json" },
-      body: data,
+      headers: legacy
+        ? { Accept: "application/json" }
+        : { "Content-Type": "application/json" },
+      body: legacy
+        ? data
+        : JSON.stringify({ ...fields, requestId: attempt.requestId }),
       signal: controller.signal,
     });
-    if (response.status >= 500) {
-      feedback(
-        "error",
-        "The mail service returned an error. Check before resending to avoid duplicates.",
-      );
+    if (response.status === 429) {
+      feedback("error", "Please wait a minute before sending again.");
       return;
     }
-    if (response.status === 429) {
-      feedback("error", "Too many requests. Please wait before trying again.");
+    if (!response.ok) {
+      feedback(
+        "error",
+        response.status === 400
+          ? "Check your name, email and message."
+          : "Mail is temporarily unavailable. Your draft is saved on this page.",
+      );
       return;
     }
     const receipt = await response.json();
-    if (
-      !response.ok ||
-      ![true, "true"].includes(receipt.success) ||
-      /activat|verify your email/i.test(receipt.message || "")
-    ) {
-      feedback(
-        "error",
-        "FormSubmit didn’t accept this message. You can send it with your email app.",
-      );
+    const accepted = legacy
+      ? [true, "true"].includes(receipt.success) &&
+        !/activat|verify your email/i.test(receipt.message || "")
+      : receipt.accepted === true;
+    if (!accepted) {
+      feedback("error", "The mail service did not accept your message.");
       return;
     }
+    attempt = null;
+    data.delete("_subject");
     const unchanged = [...data].every(
       ([key, value]) => form.elements.namedItem(key).value === value,
     );
