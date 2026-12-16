@@ -16,7 +16,8 @@ function limited(ip) {
 
 module.exports = async function contact(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  const fail = (status) => res.status(status).json({ accepted: false });
+  const fail = (status, code) =>
+    res.status(status).json({ accepted: false, code });
   const key = process.env.RESEND_API_KEY?.trim();
   if (req.method === "GET") {
     return res.status(200).json({ provider: key ? "resend" : "formsubmit" });
@@ -25,8 +26,8 @@ module.exports = async function contact(req, res) {
     res.setHeader("Allow", "GET, POST");
     return fail(405);
   }
-  if (!key) return fail(503);
-  if (!origins.has(req.headers.origin)) return fail(403);
+  if (!key) return fail(503, "missing_key");
+  if (!origins.has(req.headers.origin)) return fail(403, "origin");
   if (req.headers["content-type"]?.split(";")[0] !== "application/json")
     return fail(415);
   if (Number(req.headers["content-length"]) > 8192) return fail(413);
@@ -65,7 +66,7 @@ module.exports = async function contact(req, res) {
       },
       body: JSON.stringify({
         from:
-          process.env.RESEND_FROM ||
+          process.env.RESEND_FROM?.trim() ||
           "Harsh Sahu Portfolio <contact@harshsahu.me>",
         to: [recipient],
         reply_to: reply.trim(),
@@ -75,13 +76,29 @@ module.exports = async function contact(req, res) {
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) {
-      console.warn("Contact provider HTTP status", response.status);
-      return fail(response.status === 429 ? 429 : 502);
+      // Never log or forward raw provider messages, which can include addresses.
+      const detail = await response.json().catch(() => null);
+      const name = detail?.name || "";
+      const reason = detail?.message || "";
+      let code = "provider_" + response.status;
+      if (/domain.*not verified|verify (your|a) domain/i.test(reason))
+        code = "unverified_domain";
+      else if (/only send testing emails/i.test(reason))
+        code = "test_recipient";
+      else if (/api_key|api key/i.test(name + " " + reason))
+        code = "key_rejected";
+      else if (/quota/i.test(name)) code = "quota";
+      else if (/from.*field|sender/i.test(reason)) code = "sender";
+      else if (name === "validation_error") code = "validation";
+      console.warn("Contact provider", response.status, code);
+      return fail(response.status === 429 ? 429 : 502, code);
     }
     const data = await response.json();
     if (typeof data.id !== "string" || !data.id) return fail(502);
     return res.status(200).json({ accepted: true });
   } catch (error) {
-    return fail(error.name === "TimeoutError" ? 504 : 502);
+    return error.name === "TimeoutError"
+      ? fail(504, "timeout")
+      : fail(502, "network");
   }
 };

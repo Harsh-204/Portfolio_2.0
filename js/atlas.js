@@ -175,6 +175,14 @@ form.addEventListener("submit", async (event) => {
         : JSON.stringify({ ...fields, requestId: attempt.requestId }),
       signal: controller.signal,
     });
+    if (!response.ok && !legacy) {
+      const detail = await response.json().catch(() => null);
+      console.warn(
+        "Contact request",
+        response.status,
+        detail?.code || "http_error",
+      );
+    }
     if (response.status === 429) {
       feedback("error", "Please wait a minute before sending again.");
       return;
@@ -184,7 +192,7 @@ form.addEventListener("submit", async (event) => {
         "error",
         response.status === 400
           ? "Check your name, email and message."
-          : "Mail is temporarily unavailable. Your draft is saved on this page.",
+          : "Couldn’t send. Try email instead.",
       );
       return;
     }
