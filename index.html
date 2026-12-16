@@ -1,114 +1,451 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="An immersive fantasy RPG-style portfolio. Explore the world map to discover skills, projects, experience, and more.">
-  <meta name="theme-color" content="#2a1a0a">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Portfolio — Welcome, Traveler">
-  <meta property="og:description" content="Explore an interactive fantasy world map portfolio.">
-  <meta property="og:type" content="website">
-
-  <title>Portfolio — Welcome, Traveler</title>
-
-  <!-- Preload critical assets -->
-  <link rel="preload" href="portfolio_map.png" as="image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/map.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/about.css">
-  <link rel="stylesheet" href="css/responsive.css">
-
-  <!-- External High-Performance Animation Libraries -->
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-
-  <!-- Favicon (parchment-themed) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
-</head>
-<body>
-
-  <!-- ============ LOADING SCREEN ============ -->
-  <div id="loading-screen" role="status" aria-live="polite">
-    <h1 class="loading-title">Welcome, Traveler</h1>
-    <div class="loading-bar-container">
-      <div class="loading-bar" aria-hidden="true"></div>
-    </div>
-    <p class="loading-text">Unfurling the ancient map...</p>
-  </div>
-
-  <!-- ============ TRANSITION FLASH ============ -->
-  <div id="transition-flash" aria-hidden="true"></div>
-
-  <!-- ============ MAP HOMEPAGE ============ -->
-  <main id="map-container" aria-label="Fantasy world map — click a location to explore">
-
-    <!-- Particle Canvas (viewport-sized, behind everything) -->
-    <canvas id="particle-canvas" aria-hidden="true"></canvas>
-
-    <!-- Map Viewport (receives zoom transform) -->
-    <div id="map-viewport">
-      <!-- Map Wrapper: sized by JS to match rendered image bounds -->
-      <div id="map-wrapper">
-        <img
-          id="map-image"
-          src="portfolio_map.png"
-          alt="Fantasy portfolio world map with six explorable locations: About Me, Skills, Projects, Experience, Certificates, and Contact"
-          fetchpriority="high"
-        >
-        <!-- Hotspot Layer sits inside wrapper so % positions match image -->
-        <div id="hotspot-layer" role="navigation" aria-label="Map locations"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harsh Sahu | AI &amp; ML Student · Portfolio</title>
+    <meta
+      name="description"
+      content="Meet Harsh Sahu, AI and machine learning student at VIT Bhopal. Explore his computer vision skills, experience, credentials and photography interests."
+    />
+    <meta name="theme-color" content="#091926" />
+    <link rel="canonical" href="https://www.harshsahu.me/" />
+    <meta property="og:title" content="Harsh Sahu | AI &amp; ML Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore Harsh’s island map or open the quick view for skills, experience and contact details."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.harshsahu.me/" />
+    <meta property="og:image" content="https://www.harshsahu.me/island.webp" />
+    <link rel="icon" href="compass.svg" />
+    <link rel="stylesheet" href="css/atlas.css" />
+    <script defer src="js/atlas.js"></script>
+  </head>
+  <body>
+    <a href="#quick" class="skip">Skip map and read portfolio</a>
+    <main>
+      <aside>
+        <header>
+          <h1>
+            <a href="#map" class="brand"
+              ><img src="compass.svg" width="48" height="48" alt="" /><span
+                >Harsh Sahu</span
+              ></a
+            >
+          </h1>
+          <p>AI &amp; Machine Learning Student <br />VIT Bhopal University</p>
+        </header>
+        <div class="actions">
+          <a href="#quick">Quick view</a
+          ><a href="Harsh_Resume.pdf" download class="action"
+            >Download résumé <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <nav aria-label="Portfolio sections">
+          <div class="overline">Location index</div>
+          <a href="#about"
+            ><b>01</b
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"
+              /></svg
+            >About Me<span aria-hidden="true">→</span></a
+          >
+          <a href="#skills"
+            ><b>02</b
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 3l-4 18" /></svg
+            >Skills<span aria-hidden="true">→</span></a
+          >
+          <a href="#projects"
+            ><b>03</b
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h7l2 2h9v12H3zM3 11h18" /></svg
+            >Projects<span aria-hidden="true">→</span></a
+          >
+          <a href="#experience"
+            ><b>04</b
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h18v13H3zM8 7V4h8v3M3 12q9 4 18 0M12 12v4" /></svg
+            >Experience<span aria-hidden="true">→</span></a
+          >
+          <a href="#certificates"
+            ><b>05</b
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 15l-1 7 5-3 5 3-1-7"
+              /></svg
+            >Certificates<span aria-hidden="true">→</span></a
+          >
+          <a href="#contact"
+            ><b>06</b
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 5h20v14H2zM2 6l10 8L22 6" /></svg
+            >Contact<span aria-hidden="true">→</span></a
+          >
+        </nav>
+        <footer>
+          <a href="https://github.com/Harsh-204">GitHub ↗︎</a
+          ><a href="https://www.linkedin.com/in/harshhhsahu/">LinkedIn ↗︎</a>
+        </footer>
+      </aside>
+      <div id="map" tabindex="-1">
+        <div class="chart">
+          <img
+            class="island"
+            src="island.webp"
+            srcset="island-small.webp 800w, island.webp 1254w"
+            sizes="(max-width: 800px) 100vw, min(70vw, 100vh)"
+            width="1254"
+            height="1254"
+            alt="Island with six districts linked by roads and bridges"
+            fetchpriority="high"
+          />
+          <div class="grid" aria-hidden="true"></div>
+          <div class="axis" aria-hidden="true">
+            <span>A</span><span>B</span><span>C</span><span>D</span
+            ><span>E</span><span>F</span><span>G</span><span>H</span>
+          </div>
+          <div class="axis vertical" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span
+            ><span>5</span><span>6</span><span>7</span><span>8</span>
+          </div>
+          <nav aria-label="Island destinations">
+            <a href="#about" style="left: 24%; top: 24%"
+              ><span><b>01</b>About Me</span></a
+            >
+            <a href="#skills" style="left: 71%; top: 21%"
+              ><span><b>02</b>Skills</span></a
+            >
+            <a href="#projects" style="left: 50%; top: 45%"
+              ><span><b>03</b>Projects</span></a
+            >
+            <a href="#experience" style="left: 18%; top: 64%"
+              ><span><b>04</b>Experience</span></a
+            >
+            <a href="#certificates" style="left: 80%; top: 58%"
+              ><span><b>05</b>Certificates</span></a
+            >
+            <a href="#contact" style="left: 51%; top: 81%"
+              ><span><b>06</b>Contact</span></a
+            >
+          </nav>
+        </div>
       </div>
-    </div>
-
-    <!-- Darken overlay — replaces expensive filter:blur on map-viewport -->
-    <div id="map-darken" aria-hidden="true"></div>
-
-    <!-- Map Legend -->
-    <div id="map-legend" aria-hidden="true">
-      <p>Click a location to explore</p>
-    </div>
-
-    <!-- Compass Hint -->
-    <div id="compass-hint" aria-hidden="true">☆ Explore ☆</div>
-
-  </main>
-
-  <!-- ============ PAGE OVERLAY ============ -->
-  <div id="page-overlay" role="dialog" aria-modal="true" aria-label="Section page">
-    <div id="page-backdrop"></div>
-    <article id="page-content">
-      <div id="page-scroll-content">
-        <!-- Dynamically rendered by Pages.renderPage() -->
+      <div id="reader">
+        <div class="bar">
+          <a href="#map">← Return to map</a><a href="#quick">Quick view</a
+          ><a href="Harsh_Resume.pdf" download class="action"
+            >Download résumé <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div id="quick" tabindex="-1">Harsh Sahu <span>· Portfolio</span></div>
+        <section id="about" aria-labelledby="about-heading">
+          <h2 id="about-heading" tabindex="-1">
+            <b aria-hidden="true">01</b>About Me
+          </h2>
+          <div class="profile">
+            <img
+              src="portrait.webp"
+              alt="Harsh Sahu"
+              width="450"
+              height="637"
+              loading="lazy"
+            />
+            <div>
+              <h3>Harsh Sahu</h3>
+              <p class="sub">
+                B.Tech in Artificial Intelligence &amp; Machine Learning<br />VIT
+                Bhopal University · Class of 2028
+              </p>
+              <p>
+                I’m interested in how computers interpret images and movement. I
+                work with Python, OpenCV and TensorFlow to process images and
+                test models on live video.
+              </p>
+              <p>
+                Behind the camera, I photograph campus events and edit
+                highlights with the Matrix Club.
+              </p>
+              <a href="Harsh_Resume.pdf" download class="action"
+                >Download résumé <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+        </section>
+        <section id="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading" tabindex="-1">
+            <b aria-hidden="true">02</b>Skills
+          </h2>
+          <div class="cards">
+            <article>
+              <h3>Computer vision</h3>
+              <p>
+                I use OpenCV for image processing and MediaPipe for tracking
+                hand landmarks in video.
+              </p>
+            </article>
+            <article>
+              <h3>Machine learning</h3>
+              <p>
+                I train and evaluate models with TensorFlow and Keras, and
+                prepare data with NumPy and pandas.
+              </p>
+            </article>
+            <article>
+              <h3>Programming</h3>
+              <p>
+                Python, C++ and Java for problem solving, data structures and
+                algorithms.
+              </p>
+            </article>
+            <article>
+              <h3>Web &amp; tools</h3>
+              <p>
+                HTML, CSS and JavaScript for interfaces. Git and GitHub for
+                version control, and Jupyter for experiments.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="projects" aria-labelledby="projects-heading">
+          <h2 id="projects-heading" tabindex="-1">
+            <b aria-hidden="true">03</b>Projects
+          </h2>
+          <!-- Add project cards here when ready. -->
+          <p>Project write-ups are in progress.</p>
+          <a class="action" href="https://github.com/Harsh-204"
+            >Visit GitHub ↗︎</a
+          >
+        </section>
+        <section id="experience" aria-labelledby="experience-heading">
+          <h2 id="experience-heading" tabindex="-1">
+            <b aria-hidden="true">04</b>Experience
+          </h2>
+          <article>
+            <small>Dec 2025 – Present · Matrix Club, VIT Bhopal</small>
+            <h3>Photography Team · Core Member</h3>
+            <p>
+              I photograph workshops and festivals, coordinate event coverage
+              with organizers and edit promotional videos for social media.
+            </p>
+            <a
+              href="Appointment%20letters1-22.pdf"
+              target="_blank"
+              rel="noopener"
+              >View appointment letter (PDF) ↗︎</a
+            >
+          </article>
+          <article>
+            <small
+              >May 2026 · ServiceNow University, AICTE &amp; SmartBridge</small
+            >
+            <h3>ServiceNow Virtual Internship</h3>
+            <p>
+              I practiced user administration, built workflows in Flow Designer
+              and explored automated testing with ATF during this training
+              program.
+            </p>
+            <a
+              href="Certificates/certificate.pdf"
+              target="_blank"
+              rel="noopener"
+              >View internship certificate (PDF) ↗︎</a
+            >
+          </article>
+        </section>
+        <section id="certificates" aria-labelledby="certificates-heading">
+          <h2 id="certificates-heading" tabindex="-1">
+            <b aria-hidden="true">05</b>Certificates
+          </h2>
+          <article class="credential">
+            <div>
+              <h3>Applied Machine Learning in Python</h3>
+              <small>University of Michigan · Jan 2026</small>
+            </div>
+            <div>
+              <a
+                href="Certificates/Applied%20Machine%20Learning%20Certificate.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Applied Machine Learning in Python certificate"
+                >View ↗︎</a
+              >
+              <a
+                href="Certificates/Applied%20Machine%20Learning%20Certificate.pdf"
+                download
+                aria-label="Download Applied Machine Learning in Python PDF"
+                >PDF ↓</a
+              >
+            </div>
+          </article>
+          <article class="credential">
+            <div>
+              <h3>Cloud Computing</h3>
+              <small>NPTEL · Jan – Apr 2026</small>
+            </div>
+            <div>
+              <a
+                href="Certificates/cloud%20computing%20%28NPTEL%20CERT.%29.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Cloud Computing certificate"
+                >View ↗︎</a
+              >
+              <a
+                href="Certificates/cloud%20computing%20%28NPTEL%20CERT.%29.pdf"
+                download
+                aria-label="Download Cloud Computing PDF"
+                >PDF ↓</a
+              >
+            </div>
+          </article>
+          <article class="credential">
+            <div>
+              <h3>ServiceNow Virtual Internship</h3>
+              <small>ServiceNow University · May 2026</small>
+            </div>
+            <div>
+              <a
+                href="Certificates/certificate.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View ServiceNow Virtual Internship certificate"
+                >View ↗︎</a
+              >
+              <a
+                href="Certificates/certificate.pdf"
+                download
+                aria-label="Download ServiceNow Virtual Internship PDF"
+                >PDF ↓</a
+              >
+            </div>
+          </article>
+          <article class="credential">
+            <div>
+              <h3>Problem Solving (Basic)</h3>
+              <small>HackerRank · Mar 2025</small>
+            </div>
+            <div>
+              <a
+                href="Certificates/problem_solving_basic%20certificate.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Problem Solving (Basic) certificate"
+                >View ↗︎</a
+              >
+              <a
+                href="Certificates/problem_solving_basic%20certificate.pdf"
+                download
+                aria-label="Download Problem Solving (Basic) PDF"
+                >PDF ↓</a
+              >
+            </div>
+          </article>
+          <article class="credential">
+            <div>
+              <h3>Python (Basic)</h3>
+              <small>HackerRank</small>
+            </div>
+            <div>
+              <a
+                href="Certificates/python_basic%20certificate.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Python (Basic) certificate"
+                >View ↗︎</a
+              >
+              <a
+                href="Certificates/python_basic%20certificate.pdf"
+                download
+                aria-label="Download Python (Basic) PDF"
+                >PDF ↓</a
+              >
+            </div>
+          </article>
+          <article class="credential">
+            <div>
+              <h3>Open Source Software</h3>
+              <small>Vityarthi</small>
+            </div>
+            <div>
+              <a
+                href="https://admin.vityarthi.com/certificate/87bWVPkZLetr"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Open Source Software certificate"
+                >View ↗︎</a
+              >
+            </div>
+          </article>
+          <article class="credential">
+            <div>
+              <h3>Programming in Java</h3>
+              <small>Vityarthi</small>
+            </div>
+            <div>
+              <a
+                href="https://admin.vityarthi.com/certificate/JOn61CFT7Wj8"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Programming in Java certificate"
+                >View ↗︎</a
+              >
+            </div>
+          </article>
+        </section>
+        <section id="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" tabindex="-1">
+            <b aria-hidden="true">06</b>Contact
+          </h2>
+          <p>
+            <a id="email" href="mailto:harsh.24ml@gmail.com"
+              >harsh.24ml@gmail.com</a
+            >
+            <button hidden type="button" id="copy">Copy email</button>
+          </p>
+          <p class="links">
+            <a href="https://www.linkedin.com/in/harshhhsahu/">LinkedIn ↗︎</a>
+            <a href="https://github.com/Harsh-204">GitHub ↗︎</a>
+          </p>
+          <form hidden>
+            <h3>Write an email</h3>
+            <p id="note">
+              This opens a draft in your email app. Review it there and press
+              Send. If no app opens, copy the address above.
+            </p>
+            <label
+              >Your name<input
+                name="sender"
+                autocomplete="name"
+                required
+                maxlength="80"
+                pattern=".*\S.*"
+            /></label>
+            <label
+              >Your email<input
+                name="reply"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="150"
+            /></label>
+            <label
+              >Message<textarea
+                name="message"
+                rows="5"
+                maxlength="1000"
+                required
+              ></textarea>
+            </label>
+            <button class="action" aria-describedby="note">
+              Open email draft ↗︎
+            </button>
+          </form>
+        </section>
+        <a class="bottom" href="#map">↑ Return to map</a>
       </div>
-    </article>
-  </div>
-
-  <!-- ============ BACK TO MAP BUTTON ============ -->
-  <button id="back-to-map" aria-label="Return to world map">
-    <span class="back-icon" aria-hidden="true">🧭</span>
-    <span>Return to Map</span>
-  </button>
-
-  <!-- ============ SCRIPTS ============ -->
-  <!-- External Libraries -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-
-  <!-- Local Scripts -->
-  <script src="js/animations.js"></script>
-  <script src="js/transitions.js"></script>
-  <script src="js/map.js"></script>
-  <script src="js/about.js"></script>
-  <script src="js/pages.js"></script>
-  <script src="js/mobile-nav.js"></script>
-  <script src="js/app.js"></script>
-
-</body>
+    </main>
+  </body>
 </html>
