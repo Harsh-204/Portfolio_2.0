@@ -767,3 +767,43 @@ section h2 {
     display: none;
   }
 }
+#result:not(:empty) {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-left: 3px solid currentColor;
+  font-weight: 550;
+}
+#result[data-state="success"] {
+  color: #8ce9be;
+}
+#result[data-state="error"] {
+  color: #ffb8a6;
+}
+#quick[hidden] ~ section #result[data-state="success"] {
+  color: #205734;
+}
+#quick[hidden] ~ section #result[data-state="error"] {
+  color: #862e20;
+}
+#result[data-state="success"]::before {
+  content: "✓ ";
+  font-weight: bold;
+}
+#standard {
+  background: transparent;
+  margin-top: 10px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 9px 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #result:is([data-state="success"], [data-state="error"]) {
+    animation: notice 0.2s ease-out;
+  }
+  @keyframes notice {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

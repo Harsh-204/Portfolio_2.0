@@ -89,10 +89,80 @@ copy.addEventListener("click", async () => {
 const form = document.querySelector("form");
 const message = form.elements.message;
 message.addEventListener("input", () => message.setCustomValidity(""));
-form.addEventListener("submit", (event) => {
-  if (!message.value.trim()) {
+const send = form.querySelector(".action");
+const standard = document.querySelector("#standard");
+const result = document.querySelector("#result");
+const endpoint = new URL(form.action);
+endpoint.pathname = "/ajax" + endpoint.pathname;
+function feedback(state, text) {
+  result.dataset.state = state;
+  result.textContent = text;
+  standard.hidden = state !== "error";
+}
+form.addEventListener("input", () => {
+  if (!send.disabled) feedback("", "");
+});
+form.addEventListener("submit", async (event) => {
+  if (send.disabled || !message.value.trim() || form.elements._honey.value) {
     event.preventDefault();
-    message.setCustomValidity("Please enter a message.");
-    message.reportValidity();
+    if (!message.value.trim()) {
+      message.setCustomValidity("Please enter a message.");
+      message.reportValidity();
+    }
+    return;
+  }
+  // Preserve the hosted flow for browsers that cannot reach the AJAX endpoint.
+  if (event.submitter === standard || !window.fetch || !window.AbortController)
+    return;
+  event.preventDefault();
+  const data = new FormData(form);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 45000);
+  send.disabled = true;
+  send.textContent = "Sending…";
+  feedback("pending", "Sending your message…");
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: data,
+      signal: controller.signal,
+    });
+    const receipt = await response.json();
+    if (response.status === 429) {
+      feedback("error", "Too many requests. Please wait before trying again.");
+      return;
+    }
+    if (
+      !response.ok ||
+      ![true, "true"].includes(receipt.success) ||
+      /activat|verify your email/i.test(receipt.message || "")
+    ) {
+      feedback(
+        "error",
+        "FormSubmit didn’t accept this message. Try the standard form or email Harsh directly.",
+      );
+      return;
+    }
+    const unchanged = [...data].every(
+      ([key, value]) => form.elements.namedItem(key).value === value,
+    );
+    if (unchanged) form.reset();
+    feedback(
+      "success",
+      unchanged
+        ? "Thanks! Your message was accepted for delivery."
+        : "Your earlier message was accepted. Your new edits are still here.",
+    );
+  } catch {
+    // Never automatically resend when a response is lost.
+    feedback(
+      "error",
+      "No response from FormSubmit. Check before resending to avoid duplicates.",
+    );
+  } finally {
+    clearTimeout(timeout);
+    send.disabled = false;
+    send.textContent = "Send message";
   }
 });
